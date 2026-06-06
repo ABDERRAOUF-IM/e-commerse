@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Backend specific ignores
+backend/.env
+backend/backend.exe
+backend/store.db
+backend/store.db-journal
+backend/uploads/
+
+# Frontend specific ignores
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
