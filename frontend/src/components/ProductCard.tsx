@@ -2,6 +2,7 @@ import React from 'react';
 import { ShoppingCart, CreditCard } from 'lucide-react';
 import type { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { formatCurrency } from '../utils/currency';
 
 interface ProductCardProps {
   product: Product;
@@ -26,7 +27,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
   };
 
   return (
-    <div 
+    <div
       onClick={() => onViewDetails(product.id)}
       className="glass-card flex flex-col h-full rounded-2xl overflow-hidden cursor-pointer group"
     >
@@ -38,7 +39,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
-        
+
 
 
         {/* Stock Badge */}
@@ -58,7 +59,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
         <h3 className="text-sm font-bold text-slate-100 line-clamp-1 group-hover:text-blue-400 transition-colors uppercase tracking-wider font-serif-brand">
           {product.name}
         </h3>
-        
+
         <p className="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed flex-1">
           {product.description}
         </p>
@@ -68,7 +69,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
           <div>
             <span className="text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Price</span>
             <span className="text-base font-extrabold text-white">
-              ${product.price.toFixed(2)}
+              {formatCurrency(product.price)}
             </span>
           </div>
 
@@ -76,11 +77,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
             <button
               onClick={handleAddToCart}
               disabled={isOutOfStock}
-              className={`flex items-center justify-center gap-1 px-3 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                isOutOfStock 
+              className={`flex items-center justify-center gap-1 px-3 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all duration-300 ${isOutOfStock
                   ? 'bg-slate-950 border border-slate-900 text-slate-650 cursor-not-allowed'
                   : 'bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 active:scale-95'
-              }`}
+                }`}
               title="Add to Cart"
             >
               <ShoppingCart className="w-3.5 h-3.5" />
@@ -90,11 +90,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
             <button
               onClick={handleBuyNow}
               disabled={isOutOfStock}
-              className={`flex items-center justify-center gap-1.5 px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                isOutOfStock 
+              className={`flex items-center justify-center gap-1.5 px-4 py-2 rounded text-xs font-bold uppercase tracking-wider transition-all duration-300 ${isOutOfStock
                   ? 'bg-slate-950 border border-slate-900 text-slate-650 cursor-not-allowed'
                   : 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/15 active:scale-95'
-              }`}
+                }`}
               title="Buy Now"
             >
               <CreditCard className="w-3.5 h-3.5" />

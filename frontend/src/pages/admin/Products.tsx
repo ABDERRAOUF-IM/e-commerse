@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, X, Package, ShieldAlert, AlertCircle, RefreshCw, Image as ImageIcon } from 'lucide-react';
 import { api } from '../../utils/api';
 import type { Product } from '../../types';
+import { formatCurrency } from '../../utils/currency';
 
 export const Products: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -174,7 +175,7 @@ export const Products: React.FC = () => {
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider font-serif-brand">Products Catalog</h1>
           <p className="text-xs text-slate-500 mt-1">Manage physical inventory, prices, and listings.</p>
         </div>
-        
+
         <button
           onClick={openAddModal}
           className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded shadow-lg shadow-blue-500/10 transition-all duration-200 active:scale-95 whitespace-nowrap self-start sm:self-auto"
@@ -197,7 +198,7 @@ export const Products: React.FC = () => {
           <AlertCircle className="w-12 h-12 text-red-500/80 mb-3 animate-pulse" />
           <p className="font-semibold text-red-400 mb-1">Failed to Load Products</p>
           <p className="text-sm mb-4">{error}</p>
-          <button 
+          <button
             onClick={fetchProducts}
             className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs font-bold"
           >
@@ -247,7 +248,7 @@ export const Products: React.FC = () => {
                       </div>
                     </td>
 
-                    <td className="p-5 font-extrabold text-white">${product.price.toFixed(2)}</td>
+                    <td className="p-5 font-extrabold text-white">{formatCurrency(product.price)}</td>
                     <td className="p-5 text-xs font-bold uppercase tracking-wider">
                       {product.stock <= 0 ? (
                         <span className="text-red-400 bg-red-500/10 border border-red-500/20 px-2.5 py-0.5 rounded text-[9px]">
@@ -293,7 +294,7 @@ export const Products: React.FC = () => {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
           <div className="glass border border-slate-900 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl relative scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
-            
+
             {/* Modal Header */}
             <div className="flex justify-between items-center border-b border-slate-900 pb-3">
               <h3 className="text-lg font-bold text-white uppercase tracking-wider font-serif-brand">
@@ -327,7 +328,7 @@ export const Products: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Price ($)</label>
+                  <label className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Price (DA)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -413,7 +414,7 @@ export const Products: React.FC = () => {
                         </button>
                       </div>
                     ))}
-                    
+
                     {uploadingGallery ? (
                       <div className="aspect-square rounded-xl border border-slate-900 flex flex-col items-center justify-center bg-slate-950/50">
                         <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>

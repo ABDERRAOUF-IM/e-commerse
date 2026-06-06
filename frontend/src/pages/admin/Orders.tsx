@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ShoppingCart, RefreshCw, Clock, Eye, AlertCircle } from 'lucide-react';
 import { api } from '../../utils/api';
 import type { Order } from '../../types';
+import { formatCurrency } from '../../utils/currency';
 
 export const Orders: React.FC = () => {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -54,8 +55,8 @@ export const Orders: React.FC = () => {
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider font-serif-brand">Order Tracking</h1>
           <p className="text-xs text-slate-500 mt-1">Monitor shipments, pending payments, and customer purchases.</p>
         </div>
-        
-        <button 
+
+        <button
           onClick={fetchOrders}
           className="flex items-center gap-1.5 px-4 py-2 bg-slate-950 border border-slate-900 hover:border-slate-800 rounded text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-all"
         >
@@ -76,7 +77,7 @@ export const Orders: React.FC = () => {
           <AlertCircle className="w-12 h-12 text-red-500/80 mb-3 animate-pulse" />
           <p className="font-semibold text-red-400 mb-1">Failed to Load Orders</p>
           <p className="text-sm mb-4">{error}</p>
-          <button 
+          <button
             onClick={fetchOrders}
             className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 border border-slate-800 rounded text-xs"
           >
@@ -99,12 +100,12 @@ export const Orders: React.FC = () => {
           {orders.map((order) => {
             const isExpanded = activeOrder === order.id;
             return (
-              <div 
-                key={order.id} 
+              <div
+                key={order.id}
                 className="glass rounded-2xl border border-slate-900 overflow-hidden"
               >
                 {/* Order Summary Header */}
-                <div 
+                <div
                   onClick={() => setActiveOrder(isExpanded ? null : order.id)}
                   className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/20 transition-colors"
                 >
@@ -152,7 +153,7 @@ export const Orders: React.FC = () => {
 
                     <div className="text-left md:text-right font-medium">
                       <span className="text-[9px] text-slate-550 font-bold block uppercase tracking-wider">Total</span>
-                      <span className="text-base font-black text-white">${order.total_amount.toFixed(2)}</span>
+                      <span className="text-base font-black text-white">{formatCurrency(order.total_amount)}</span>
                     </div>
 
                     <button className="flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300">
@@ -166,7 +167,7 @@ export const Orders: React.FC = () => {
                 {isExpanded && (
                   <div className="bg-[#03060d] border-t border-slate-950 p-6 space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      
+
                       {/* Customer Info Card */}
                       <div className="p-4 bg-slate-950 rounded-2xl border border-slate-900/80 space-y-2.5 text-xs">
                         <h4 className="font-bold text-slate-500 uppercase tracking-widest mb-1">Customer Info</h4>
@@ -207,12 +208,12 @@ export const Orders: React.FC = () => {
                             <div className="text-right flex items-center gap-6 font-medium">
                               <div>
                                 <span className="text-slate-350">
-                                  {item.quantity} &times; ${item.price.toFixed(2)}
+                                  {item.quantity} &times; {formatCurrency(item.price)}
                                 </span>
                               </div>
                               <div className="min-w-[60px]">
                                 <span className="text-slate-200 font-black text-sm block">
-                                  ${(item.quantity * item.price).toFixed(2)}
+                                  {formatCurrency(item.quantity * item.price)}
                                 </span>
                               </div>
                             </div>

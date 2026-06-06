@@ -3,6 +3,7 @@ import { ArrowLeft, ShoppingCart, ShieldCheck, Truck, RefreshCw, Plus, Minus, Al
 import type { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { api } from '../utils/api';
+import { formatCurrency } from '../utils/currency';
 
 interface ProductDetailProps {
   productId: number;
@@ -64,7 +65,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ productId, onBack,
         <AlertCircle className="w-12 h-12 text-red-500 mb-3" />
         <p className="text-red-400 font-semibold mb-2">Error Displaying Product</p>
         <p className="text-slate-400 text-sm max-w-md mb-6">{error || 'Product details could not be found.'}</p>
-        <button 
+        <button
           onClick={onBack}
           className="flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white px-5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl transition-colors"
         >
@@ -81,7 +82,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ productId, onBack,
   return (
     <div className="pb-16 space-y-8 animate-fadeIn">
       {/* Back Button */}
-      <button 
+      <button
         onClick={onBack}
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
       >
@@ -108,9 +109,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ productId, onBack,
               <button
                 type="button"
                 onClick={() => setActiveImage(product.image_url)}
-                className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 bg-slate-950/45 transition-all ${
-                  activeImage === product.image_url ? 'border-blue-500 scale-95 shadow-md shadow-blue-500/10' : 'border-slate-900/60 opacity-60 hover:opacity-100'
-                }`}
+                className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 bg-slate-950/45 transition-all ${activeImage === product.image_url ? 'border-blue-500 scale-95 shadow-md shadow-blue-500/10' : 'border-slate-900/60 opacity-60 hover:opacity-100'
+                  }`}
               >
                 <img src={product.image_url} alt="Cover Thumbnail" className="w-full h-full object-cover" />
               </button>
@@ -121,9 +121,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ productId, onBack,
                   key={img.id || idx}
                   type="button"
                   onClick={() => setActiveImage(img.image_url)}
-                  className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 bg-slate-950/45 transition-all ${
-                    activeImage === img.image_url ? 'border-blue-500 scale-95 shadow-md shadow-blue-500/10' : 'border-slate-900/60 opacity-60 hover:opacity-100'
-                  }`}
+                  className={`w-20 h-20 rounded-xl overflow-hidden border shrink-0 bg-slate-950/45 transition-all ${activeImage === img.image_url ? 'border-blue-500 scale-95 shadow-md shadow-blue-500/10' : 'border-slate-900/60 opacity-60 hover:opacity-100'
+                    }`}
                 >
                   <img src={img.image_url} alt={`Gallery Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                 </button>
@@ -160,7 +159,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ productId, onBack,
           <div className="p-4 bg-slate-950 rounded-2xl border border-slate-900/80 inline-block w-full max-w-[200px]">
             <span className="text-[10px] text-slate-500 block uppercase font-bold tracking-wider mb-0.5">Price</span>
             <span className="text-3xl font-black text-white">
-              ${product.price.toFixed(2)}
+              {formatCurrency(product.price)}
             </span>
           </div>
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { DollarSign, ShoppingCart, Package, Users, AlertTriangle, RefreshCcw } from 'lucide-react';
 import { api } from '../../utils/api';
 import type { DashboardStats } from '../../types';
+import { formatCurrency } from '../../utils/currency';
 
 export const Dashboard: React.FC = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -40,7 +41,7 @@ export const Dashboard: React.FC = () => {
         <AlertTriangle className="w-10 h-10 mb-2" />
         <h4 className="font-bold">Stats Fetch Error</h4>
         <p className="text-sm mt-1 mb-4">{error}</p>
-        <button 
+        <button
           onClick={fetchStats}
           className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 border border-slate-800 rounded text-xs font-bold uppercase tracking-wider text-slate-350 hover:text-white"
         >
@@ -52,7 +53,7 @@ export const Dashboard: React.FC = () => {
   }
 
   const statCards = [
-    { label: 'Total Revenue', value: `$${stats.total_sales.toFixed(2)}`, icon: DollarSign, color: 'text-green-400 bg-green-500/10 border-green-500/20' },
+    { label: 'Total Revenue', value: formatCurrency(stats.total_sales), icon: DollarSign, color: 'text-green-400 bg-green-500/10 border-green-500/20' },
     { label: 'Total Orders', value: stats.total_orders.toString(), icon: ShoppingCart, color: 'text-blue-400 bg-blue-500/10 border-blue-500/20' },
     { label: 'Total Products', value: stats.total_products.toString(), icon: Package, color: 'text-purple-450 bg-purple-500/10 border-purple-500/20' },
     { label: 'Total Customers', value: stats.total_users.toString(), icon: Users, color: 'text-pink-400 bg-pink-500/10 border-pink-500/20' },
@@ -66,8 +67,8 @@ export const Dashboard: React.FC = () => {
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider font-serif-brand">Dashboard Overview</h1>
           <p className="text-xs text-slate-500 mt-1">Real-time statistics of store operations.</p>
         </div>
-        
-        <button 
+
+        <button
           onClick={fetchStats}
           className="flex items-center gap-1.5 px-4 py-2 bg-slate-950 border border-slate-900 hover:border-slate-800 rounded text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-all"
         >
@@ -96,13 +97,13 @@ export const Dashboard: React.FC = () => {
 
       {/* Main Stats Split */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Recent Orders Table */}
         <div className="lg:col-span-2 glass rounded-3xl border border-slate-900 p-6 space-y-4">
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-900 pb-3 font-serif-brand">
             Recent Transactions
           </h3>
-          
+
           {stats.recent_orders.length === 0 ? (
             <p className="text-xs text-slate-500 py-6 text-center">No transactions yet.</p>
           ) : (
@@ -122,15 +123,14 @@ export const Dashboard: React.FC = () => {
                       <td className="py-3 font-bold text-blue-400">#ORA-{order.id}</td>
                       <td className="py-3 pr-2 max-w-[120px] truncate">{order.customer_name}</td>
                       <td className="py-3 pr-2">
-                        <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${
-                          order.status === 'delivered' ? 'bg-green-500/15 text-green-400 border border-green-500/20' :
-                          order.status === 'cancelled' ? 'bg-red-500/15 text-red-400 border border-red-500/20' :
-                          'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20'
-                        }`}>
+                        <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${order.status === 'delivered' ? 'bg-green-500/15 text-green-400 border border-green-500/20' :
+                            order.status === 'cancelled' ? 'bg-red-500/15 text-red-400 border border-red-500/20' :
+                              'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20'
+                          }`}>
                           {order.status}
                         </span>
                       </td>
-                      <td className="py-3 text-right font-extrabold text-white">${order.total_amount.toFixed(2)}</td>
+                      <td className="py-3 text-right font-extrabold text-white">{formatCurrency(order.total_amount)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -156,18 +156,17 @@ export const Dashboard: React.FC = () => {
               {stats.low_stock_items.map((prod) => (
                 <div key={prod.id} className="flex justify-between items-center p-3 bg-slate-950/50 border border-slate-900 rounded">
                   <div className="flex items-center gap-2">
-                    <img 
-                      src={prod.image_url} 
-                      alt={prod.name} 
+                    <img
+                      src={prod.image_url}
+                      alt={prod.name}
                       className="w-8 h-8 object-cover rounded bg-slate-900 border border-slate-800"
                     />
                     <div>
                       <h4 className="text-xs font-semibold text-slate-200 line-clamp-1 max-w-[120px]">{prod.name}</h4>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                    prod.stock === 0 ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                  }`}>
+                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${prod.stock === 0 ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                    }`}>
                     {prod.stock === 0 ? 'OUT' : `${prod.stock} Left`}
                   </span>
                 </div>

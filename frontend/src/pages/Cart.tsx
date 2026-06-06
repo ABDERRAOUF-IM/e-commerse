@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShoppingBag, ArrowLeft, Trash2, Plus, Minus, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatCurrency } from '../utils/currency';
 
 interface CartProps {
   onCheckout: () => void;
@@ -43,8 +44,8 @@ export const Cart: React.FC<CartProps> = ({ onCheckout, onContinueShopping }) =>
         {/* Left: Cart Items List */}
         <div className="lg:col-span-2 space-y-4">
           {cart.map((item) => (
-            <div 
-              key={item.product.id} 
+            <div
+              key={item.product.id}
               className="glass p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-900"
             >
               {/* Product Info */}
@@ -56,7 +57,7 @@ export const Cart: React.FC<CartProps> = ({ onCheckout, onContinueShopping }) =>
                 />
                 <div>
                   <h3 className="text-sm font-bold text-white line-clamp-1 uppercase tracking-wider font-serif-brand">{item.product.name}</h3>
-                  <span className="text-sm font-extrabold text-blue-400 block mt-1">${item.product.price.toFixed(2)}</span>
+                  <span className="text-sm font-extrabold text-blue-400 block mt-1">{formatCurrency(item.product.price)}</span>
                 </div>
               </div>
 
@@ -81,7 +82,7 @@ export const Cart: React.FC<CartProps> = ({ onCheckout, onContinueShopping }) =>
 
                 <div className="text-right hidden sm:block min-w-[80px]">
                   <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Total</span>
-                  <span className="text-sm font-bold text-white">${(item.product.price * item.quantity).toFixed(2)}</span>
+                  <span className="text-sm font-bold text-white">{formatCurrency(item.product.price * item.quantity)}</span>
                 </div>
 
                 <button
@@ -96,7 +97,7 @@ export const Cart: React.FC<CartProps> = ({ onCheckout, onContinueShopping }) =>
           ))}
 
           {/* Back Action */}
-          <button 
+          <button
             onClick={onContinueShopping}
             className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white pt-2 transition-colors"
           >
@@ -109,11 +110,11 @@ export const Cart: React.FC<CartProps> = ({ onCheckout, onContinueShopping }) =>
         <div className="space-y-6">
           <div className="glass p-6 rounded-3xl border border-slate-900 space-y-6">
             <h3 className="text-base font-bold text-white uppercase tracking-widest font-serif-brand">Order Summary</h3>
-            
+
             <div className="space-y-3 text-xs border-b border-slate-900 pb-5">
               <div className="flex justify-between text-slate-400">
                 <span>Subtotal</span>
-                <span className="text-slate-200">${cartTotal.toFixed(2)}</span>
+                <span className="text-slate-200">{formatCurrency(cartTotal)}</span>
               </div>
               <div className="flex justify-between text-slate-400">
                 <span>Shipping</span>
@@ -121,14 +122,14 @@ export const Cart: React.FC<CartProps> = ({ onCheckout, onContinueShopping }) =>
               </div>
               <div className="flex justify-between text-slate-400">
                 <span>Taxes</span>
-                <span className="text-slate-200">$0.00</span>
+                <span className="text-slate-200">{formatCurrency(0)}</span>
               </div>
             </div>
 
             <div className="flex justify-between items-end">
               <div>
                 <span className="text-[9px] text-slate-500 font-bold block uppercase tracking-wider">Total</span>
-                <span className="text-2xl font-black text-white">${cartTotal.toFixed(2)}</span>
+                <span className="text-2xl font-black text-white">{formatCurrency(cartTotal)}</span>
               </div>
               <span className="text-[9px] text-green-400 font-bold px-2 py-1 bg-green-500/10 border border-green-500/20 rounded">
                 TAX INCL.

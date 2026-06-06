@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ShoppingBag, ArrowLeft, Package, Clock, Eye, AlertCircle } from 'lucide-react';
 import { api } from '../utils/api';
 import type { Order } from '../types';
+import { formatCurrency } from '../utils/currency';
 
 interface OrdersProps {
   onBackToShop: () => void;
@@ -88,12 +89,12 @@ export const Orders: React.FC<OrdersProps> = ({ onBackToShop }) => {
           {orders.map((order) => {
             const isExpanded = activeOrder === order.id;
             return (
-              <div 
-                key={order.id} 
+              <div
+                key={order.id}
                 className="glass rounded-2xl border border-slate-900 overflow-hidden"
               >
                 {/* Order Summary Header */}
-                <div 
+                <div
                   onClick={() => setActiveOrder(isExpanded ? null : order.id)}
                   className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/30 transition-colors"
                 >
@@ -118,7 +119,7 @@ export const Orders: React.FC<OrdersProps> = ({ onBackToShop }) => {
                   <div className="flex items-center justify-between sm:justify-end gap-6 sm:gap-8 border-t sm:border-t-0 border-slate-900 pt-3 sm:pt-0">
                     <div className="text-left sm:text-right">
                       <span className="text-[9px] text-slate-500 uppercase font-bold block">Total Price</span>
-                      <span className="text-base font-black text-white">${order.total_amount.toFixed(2)}</span>
+                      <span className="text-base font-black text-white">{formatCurrency(order.total_amount)}</span>
                     </div>
 
                     <button className="flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300">
@@ -149,10 +150,10 @@ export const Orders: React.FC<OrdersProps> = ({ onBackToShop }) => {
                             </div>
                             <div className="text-right font-medium">
                               <span className="text-slate-300">
-                                {item.quantity} &times; ${item.price.toFixed(2)}
+                                {item.quantity} &times; {formatCurrency(item.price)}
                               </span>
                               <span className="text-[10px] text-slate-500 block">
-                                ${(item.quantity * item.price).toFixed(2)}
+                                {formatCurrency(item.quantity * item.price)}
                               </span>
                             </div>
                           </div>

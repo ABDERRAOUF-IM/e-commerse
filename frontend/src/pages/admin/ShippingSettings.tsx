@@ -41,7 +41,7 @@ export const ShippingSettings: React.FC = () => {
     setSubmitting(key);
     setSuccess(null);
     const priceNum = parseFloat(prices[key]);
-    
+
     if (isNaN(priceNum) || priceNum < 0) {
       alert('Price must be a positive number');
       setSubmitting(null);
@@ -75,7 +75,7 @@ export const ShippingSettings: React.FC = () => {
         <AlertTriangle className="w-10 h-10 mb-2" />
         <h4 className="font-bold">Error</h4>
         <p className="text-sm mt-1 mb-4">{error}</p>
-        <button 
+        <button
           onClick={fetchOptions}
           className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 border border-slate-800 rounded text-xs font-bold"
         >
@@ -113,30 +113,29 @@ export const ShippingSettings: React.FC = () => {
               {/* Price Editor Field */}
               <div className="space-y-2">
                 <label className="text-[10px] text-slate-505 font-bold uppercase tracking-wider">
-                  Delivery Price ($)
+                  Delivery Price (DA)
                 </label>
                 <div className="flex items-center gap-4">
                   <div className="relative flex-1">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-550 text-sm font-semibold">
-                      $
+                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-550 text-xs font-semibold">
+                      DA
                     </span>
                     <input
                       type="number"
                       step="0.5"
                       value={prices[option.key] || ''}
                       onChange={(e) => handlePriceChange(option.key, e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-900 rounded px-8 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-950 border border-slate-900 rounded pl-10 pr-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
                   <button
                     onClick={() => handleSave(option.key)}
                     disabled={isSaving}
-                    className={`flex items-center gap-2 px-5 py-3 rounded text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                      isSaved
+                    className={`flex items-center gap-2 px-5 py-3 rounded text-xs font-bold uppercase tracking-wider transition-all duration-300 ${isSaved
                         ? 'bg-green-600 text-white'
                         : 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/10 active:scale-95 disabled:opacity-40'
-                    }`}
+                      }`}
                   >
                     {isSaving ? (
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

@@ -3,6 +3,7 @@ import { ShieldCheck, ArrowLeft, ShoppingBag, CheckCircle, AlertCircle, Truck } 
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
+import { formatCurrency } from '../utils/currency';
 import type { Order, ShippingOption } from '../types';
 
 interface CheckoutProps {
@@ -11,8 +12,8 @@ interface CheckoutProps {
   onViewOrders: () => void;
 }
 
-export const Checkout: React.FC<CheckoutProps> = ({ 
-  onBackToCart, 
+export const Checkout: React.FC<CheckoutProps> = ({
+  onBackToCart,
   onSuccessBackToShop,
   onViewOrders
 }) => {
@@ -68,7 +69,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
     setSubmitting(true);
     setError('');
 
-    const shippingLabel = activeShippingOpt ? `${activeShippingOpt.name} (+$${activeShippingOpt.price})` : shippingMethod;
+    const shippingLabel = activeShippingOpt ? `${activeShippingOpt.name} (+${formatCurrency(activeShippingOpt.price)})` : shippingMethod;
     const fullAddress = `${address} | Method: ${shippingLabel}`;
 
     const payload = {
@@ -142,7 +143,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
 
           <div className="flex justify-between items-center pt-3 border-t border-slate-900">
             <span className="text-sm font-semibold text-slate-300">Total Price</span>
-            <span className="text-xl font-black text-white">${createdOrder.total_amount.toFixed(2)}</span>
+            <span className="text-xl font-black text-white">{formatCurrency(createdOrder.total_amount)}</span>
           </div>
         </div>
 
@@ -170,7 +171,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
   return (
     <div className="pb-16 space-y-8 animate-fadeIn font-sans">
       {/* Back to Cart Link */}
-      <button 
+      <button
         onClick={onBackToCart}
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
       >
@@ -258,11 +259,10 @@ export const Checkout: React.FC<CheckoutProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {shippingOptions.map((option) => (
-                  <label key={option.id} className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all ${
-                    shippingMethod === option.key 
-                      ? 'bg-blue-600/10 border-blue-500 text-white' 
+                  <label key={option.id} className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all ${shippingMethod === option.key
+                      ? 'bg-blue-600/10 border-blue-500 text-white'
                       : 'bg-slate-950/40 border-slate-900 text-slate-400 hover:border-slate-800'
-                  }`}>
+                    }`}>
                     <div className="flex items-center gap-3">
                       <input
                         type="radio"
@@ -276,7 +276,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
                         <span className="text-[10px] text-slate-500">{option.description}</span>
                       </div>
                     </div>
-                    <span className="font-extrabold text-sm text-blue-400">+${option.price.toFixed(2)}</span>
+                    <span className="font-extrabold text-sm text-blue-400">+{formatCurrency(option.price)}</span>
                   </label>
                 ))}
               </div>
@@ -293,15 +293,15 @@ export const Checkout: React.FC<CheckoutProps> = ({
               {cart.map((item) => (
                 <div key={item.product.id} className="flex justify-between items-center gap-4 text-xs">
                   <div className="flex items-center gap-2">
-                    <img 
-                      src={item.product.image_url} 
-                      alt={item.product.name} 
+                    <img
+                      src={item.product.image_url}
+                      alt={item.product.name}
                       className="w-8 h-8 object-cover rounded bg-slate-900"
                     />
                     <span className="text-slate-300 font-semibold line-clamp-1">{item.product.name}</span>
                   </div>
                   <span className="text-slate-450 whitespace-nowrap font-medium">
-                    {item.quantity} &times; ${item.product.price.toFixed(2)}
+                    {item.quantity} &times; {formatCurrency(item.product.price)}
                   </span>
                 </div>
               ))}
@@ -310,17 +310,17 @@ export const Checkout: React.FC<CheckoutProps> = ({
             <div className="space-y-3 text-xs border-t border-b border-slate-900 py-4">
               <div className="flex justify-between text-slate-505 font-bold uppercase tracking-wider text-[9px]">
                 <span>Shipping ({activeShippingOpt ? activeShippingOpt.name.split(' ')[0] : 'Delivery'})</span>
-                <span className="text-slate-200">${selectedShippingCost.toFixed(2)}</span>
+                <span className="text-slate-200">{formatCurrency(selectedShippingCost)}</span>
               </div>
               <div className="flex justify-between text-slate-550 font-bold uppercase tracking-wider text-[9px]">
                 <span>Subtotal</span>
-                <span className="text-slate-200">${cartTotal.toFixed(2)}</span>
+                <span className="text-slate-200">{formatCurrency(cartTotal)}</span>
               </div>
             </div>
 
             <div className="flex justify-between items-center">
               <span className="text-xs font-bold text-slate-350 uppercase tracking-wider">Total Price</span>
-              <span className="text-2xl font-black text-white">${finalTotal.toFixed(2)}</span>
+              <span className="text-2xl font-black text-white">{formatCurrency(finalTotal)}</span>
             </div>
 
             {error && (
